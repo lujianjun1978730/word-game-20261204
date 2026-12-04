@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Loot — steal words from the grid</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>💎 LETTER LOOT</h1>
+    <p class="tagline">Steal words from the grid before time runs out!</p>
+  </header>
+
+  <main>
+    <section id="board-side">
+      <div id="hud">
+        <div class="stat"><span>Score</span><b id="score">0</b></div>
+        <div class="stat"><span>Best</span><b id="best">0</b></div>
+        <div class="stat"><span>Time</span><b id="time">2:00</b></div>
+      </div>
+      <div id="timerbar"><div id="timerfill"></div></div>
+      <div id="wordbar"><span id="current-word">Tap letters to spell a word</span></div>
+      <div id="board" aria-label="Letter grid"></div>
+      <div id="message" class="message" role="status"></div>
+      <div id="controls">
+        <button id="btn-submit" type="button">✓ LOOT IT</button>
+        <button id="btn-clear" type="button">✕ Clear</button>
+        <button id="btn-shuffle" type="button">⇄ Shuffle (3)</button>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <div class="panel-box">
+        <h2>Combo <span id="combo">—</span></h2>
+        <p class="hint">Loot a word within 6 seconds of the last one to raise your combo — up to ×4 points.</p>
+      </div>
+      <div class="panel-box">
+        <h2>Looted words</h2>
+        <ul id="found"></ul>
+      </div>
+      <div class="panel-box">
+        <h2>Points</h2>
+        <ul class="points">
+          <li>3 letters — 30</li>
+          <li>4 letters — 50</li>
+          <li>5 letters — 80</li>
+          <li>6 letters — 120</li>
+          <li>7 letters — 170</li>
+          <li>8+ letters — 230</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="start-screen" class="overlay">
+    <div class="card">
+      <h1>💎 LETTER LOOT</h1>
+      <p class="tagline">A word-grid heist. Steal the words, loot the board.</p>
+      <h2>How to play</h2>
+      <ul>
+        <li><b>The twist:</b> every word you steal makes the board collapse — the letters above rain down and fresh ones drop in, so the grid you are looting is never the same twice.</li>
+        <li><b>Spell words:</b> chain adjacent letters — up, down, sideways or diagonal — to spell a real English word of 3 or more letters.</li>
+        <li><b>Score:</b> longer words are worth more (3 letters 30, up to 8+ letters 230). Loot one word within 6 seconds of the last for a combo multiplier, up to ×4.</li>
+        <li><b>The round:</b> 120 seconds on the clock. Three shuffles per round; if a collapse leaves no word on the board, fresh letters arrive free.</li>
+      </ul>
+      <h2>Controls</h2>
+      <ul>
+        <li>Mouse or touch: tap or drag across tiles to spell. Tap the last tile again to take it back.</li>
+        <li><b>Enter</b> — loot the word &nbsp;·&nbsp; <b>Esc</b> — clear &nbsp;·&nbsp; <b>S</b> — shuffle</li>
+      </ul>
+      <button id="btn-start" type="button">▶ Start looting</button>
+      <p class="fine">No install, no network, no account. One round, 120 seconds — how much can you loot?</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="card">
+      <h1 id="end-title">Time's up!</h1>
+      <p class="tagline">The vault is closed. Here is your haul:</p>
+      <div class="results">
+        <div class="result"><span>Score</span><b id="final-score">0</b></div>
+        <div class="result"><span>Words looted</span><b id="final-words">0</b></div>
+        <div class="result"><span>Best word</span><b id="final-best-word">—</b></div>
+        <div class="result"><span>Best score</span><b id="final-best">0</b></div>
+      </div>
+      <button id="btn-again" type="button">↻ Play again</button>
+      <p class="fine">Tip: long words pay best, and quick follow-ups multiply — chain them for combos.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
