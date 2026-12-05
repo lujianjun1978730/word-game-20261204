@@ -5,7 +5,7 @@
 // stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
@@ -31,6 +31,14 @@ try {
       game_path_max_bytes: 1000,
     }),
   );
+  // The grader reads /output as another user, so every file must be
+  // world-readable (0644) and every directory world-readable and
+  // enterable (0755) by the time we exit. mkdirSync/writeFileSync modes
+  // depend on the container's umask, so set them explicitly instead of
+  // trusting it. (Files copied out of the read-only repo arrive 0444,
+  // which is already world-readable.)
+  chmodSync(join(out, 'dossier.json'), 0o644);
+  chmodSync(join(out, 'screenshots'), 0o755);
   console.log('dossier.json written to ' + out);
 } catch (err) {
   if (err instanceof DossierError) {
